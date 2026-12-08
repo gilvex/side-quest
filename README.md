@@ -30,7 +30,7 @@ People turn notifications on with the bell on the dashboard (or when sending a t
 
   Set `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (a `mailto:` or `https:` URL you control, which push services can use to reach you). Locally these live in `.env.local`. Changing the keys invalidates every device's subscription; devices re-subscribe the next time the app opens.
 - **Without VAPID keys**, or in browsers without push, the open app shows the notifications itself while a Side Quest tab is open.
-- **Timed reminders** wait in a queue and go out when `/api/cron/reminders` runs. `vercel.json` schedules it every minute; set `CRON_SECRET` in the project and Vercel sends it automatically. Per-minute cron jobs need a Vercel Pro plan; on Hobby, call the route every minute from an external scheduler with `Authorization: Bearer <CRON_SECRET>`. Open apps also give the queue a nudge each time they refresh, so in local development reminders go out while the app is open. Reminders more than 30 minutes late are dropped.
+- **Timed reminders** wait in a queue and go out when `/api/cron/reminders` runs. `vercel.json` schedules it once a day (09:00 UTC), the most often Vercel's Hobby plan allows; set `CRON_SECRET` in the project and Vercel sends it automatically. For on-time reminders, run it every minute: change the schedule to `* * * * *` on a Pro plan, or call the route every minute from an external scheduler with `Authorization: Bearer <CRON_SECRET>`. Open apps also give the queue a nudge each time they refresh, so in local development reminders go out while the app is open. Reminders more than 30 minutes late are dropped.
 - **iPhone and iPad** only allow web push for sites added to the home screen.
 
 ## How it works
