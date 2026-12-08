@@ -1,0 +1,1896 @@
+:root {
+  --navy: #1b2038;
+  --navy-2: #232a49;
+  --navy-3: #2c3459;
+  --line: #3b4470;
+  --pink: #f472b6;
+  --pink-ink: #2a0f22;
+  --text: #eef0fb;
+  --muted: #9aa1c2;
+  --ok: #6ee7a8;
+  --warn: #fcd34d;
+  --danger: #fb7185;
+  --display: var(--font-display), "Arial Narrow", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --fast: 140ms;
+  --med: 240ms;
+  --body: var(--font-body), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--navy);
+  color: var(--text);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* ---------- type ---------- */
+
+.kicker {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.kicker--link {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 38px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.title--xl {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.muted {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cfd3ea;
+}
+
+.label em {
+  margin-left: 6px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--pink);
+  font-size: 14px;
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.hearts {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--pink);
+  vertical-align: middle;
+}
+
+/* ---------- controls ---------- */
+
+input,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--navy-3);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7b82a6;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 120ms, border-color 120ms, transform 80ms;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--pink-ink);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: #f68bc5;
+}
+
+.btn--ghost {
+  background: var(--navy);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  border-color: #59628f;
+  background: var(--navy-2);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.icon-btn:hover {
+  background: var(--navy-3);
+  color: var(--text);
+}
+
+/* ---------- start ---------- */
+
+.start {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.start__box {
+  width: min(100%, 300px);
+}
+
+.start__lede {
+  margin: -8px 0 22px;
+}
+
+.start__menu {
+  display: grid;
+  gap: 12px;
+}
+
+.start__back {
+  margin-top: 18px;
+}
+
+/* ---------- compose ---------- */
+
+.send {
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) 1fr;
+  height: 100dvh;
+}
+
+.send__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--navy);
+  border-right: 1px solid #12162a;
+}
+
+.send__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 26px 22px 6px;
+}
+
+.send__titles {
+  min-width: 0;
+}
+
+.send__error--head {
+  width: 100%;
+  margin: 0;
+}
+
+.only-phone {
+  display: none;
+}
+
+.fields {
+  padding: 18px 22px 28px;
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.field {
+  display: block;
+}
+
+.photo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--navy-2);
+  font-size: 13px;
+}
+
+.chip:hover {
+  border-color: #59628f;
+}
+
+.chip--on {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--pink-ink);
+  font-weight: 600;
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.rewards {
+  display: flex;
+  gap: 8px;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--navy-2);
+}
+
+.tile:hover {
+  border-color: #59628f;
+}
+
+.tile--wide {
+  width: 62px;
+}
+
+.tile--on {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--pink-ink);
+}
+
+.tile--on .hearts {
+  color: var(--pink-ink);
+}
+
+.search {
+  position: relative;
+}
+
+.search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.search input {
+  padding-left: 36px;
+}
+
+.results {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px;
+  background: var(--navy-2);
+  border: 1px solid var(--line);
+}
+
+.results button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+}
+
+.results button:hover {
+  background: var(--navy-3);
+}
+
+.results svg {
+  flex: none;
+  color: var(--pink);
+}
+
+.picked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--pink);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.send__action {
+  padding: 12px 22px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--navy);
+}
+
+.send__action .btn {
+  min-height: 52px;
+  font-size: 22px;
+}
+
+.send__error {
+  margin: 0 0 10px;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.send__map {
+  position: relative;
+  min-height: 0;
+}
+
+/* ---------- map ---------- */
+
+.questmap {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* own stacking context so marker z-indexes stay under overlays */
+}
+
+/* MapLibre makes its container position: relative, so size it explicitly */
+.questmap__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.questmap--pick .maplibregl-canvas {
+  cursor: crosshair;
+}
+
+.questmap__loading,
+.nomap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: #2a5f88;
+  color: #e6f5ff;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.questmap__hint {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.maplibregl-ctrl-attrib {
+  font-family: var(--body);
+}
+
+/* marker: pin + card; the element itself is just the pin box so the anchor stays on the tip */
+.qm {
+  position: relative;
+  width: 44px;
+  height: 56px;
+}
+
+.qm__pin {
+  position: absolute;
+  inset: 0;
+  animation: qm-drop 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.qm__drop {
+  position: absolute;
+  inset: 0;
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+.qm__icon {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--pink);
+  color: var(--pink);
+}
+
+.qm__pulse {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 60px;
+  height: 22px;
+  margin-left: -30px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  animation: qm-pulse 1.8s ease-out infinite;
+}
+
+.qm__card {
+  position: absolute;
+  left: 58px;
+  bottom: 14px;
+  width: min(330px, 62vw);
+  pointer-events: auto;
+  animation: qm-card 300ms 120ms ease-out both;
+}
+
+/* Several quests at one spot: a count on the pin, and a switcher on the card. */
+.qm__count {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--navy);
+  background: var(--pink);
+  color: var(--pink-ink);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* The quests at one spot. On their own they take the quest card's place; once one is picked
+   they sit on top of its card as one panel. */
+.spot {
+  color: var(--text);
+}
+
+.spot--attached {
+  padding: 10px 8px 8px;
+  background: rgba(27, 32, 56, 0.94);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.spot--alone {
+  padding-bottom: 10px;
+}
+
+.spot__count {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--pink);
+  color: var(--pink-ink);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.spot__hint {
+  margin: 8px 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.spot__label {
+  margin: 0 0 6px;
+  padding: 0 8px;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spot--alone .spot__scroll {
+  margin-inline: -8px;
+}
+
+/* Native scrolling with the native bar hidden; .spot__rail draws a square one instead. */
+.spot__scroll {
+  position: relative;
+}
+
+.spot__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  /* About four rows; more scroll. */
+  max-height: 152px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.spot__list::-webkit-scrollbar {
+  display: none;
+}
+
+.spot__scroll[data-overflow] .spot__list {
+  padding-right: 14px;
+  /* Fade whichever edge has more rows past it. */
+  -webkit-mask-image: linear-gradient(to bottom, var(--fade-top, #000) 0, #000 14px, #000 calc(100% - 14px), var(--fade-end, transparent) 100%);
+  mask-image: linear-gradient(to bottom, var(--fade-top, #000) 0, #000 14px, #000 calc(100% - 14px), var(--fade-end, transparent) 100%);
+}
+
+.spot__scroll[data-top] {
+  --fade-top: transparent;
+}
+
+.spot__scroll[data-end] {
+  --fade-end: #000;
+}
+
+.spot__rail {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  width: 6px;
+  background: var(--navy-3);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: width var(--fast) ease, opacity var(--fast) ease;
+}
+
+.spot__scroll[data-overflow] .spot__rail {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* A wider grab area than it looks. */
+.spot__rail::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6px;
+}
+
+.spot__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--pink);
+  opacity: 0.55;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity var(--fast) ease;
+}
+
+.spot__scroll:hover .spot__thumb {
+  opacity: 0.8;
+}
+
+.spot__rail:hover,
+.spot__scroll[data-drag] .spot__rail {
+  width: 8px;
+}
+
+.spot__scroll[data-drag] .spot__thumb {
+  opacity: 1;
+  cursor: grabbing;
+}
+
+.spot__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--fast) ease;
+}
+
+.spot__item svg {
+  color: var(--pink);
+}
+
+.spot__item:hover {
+  background: var(--navy-3);
+}
+
+.spot__item:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: -2px;
+}
+
+.spot__item--on,
+.spot__item--on:hover {
+  background: var(--navy-3);
+  box-shadow: inset 0 0 0 1px var(--pink);
+  cursor: default;
+}
+
+.spot__item--done .spot__title,
+.spot__item--done svg {
+  color: var(--muted);
+}
+
+.spot__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.spot__sub {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@keyframes qm-drop {
+  from {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+
+@keyframes qm-pulse {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes qm-card {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+}
+
+/* ---------- quest card ---------- */
+
+.card {
+  padding: 14px 16px 16px;
+  background: rgba(27, 32, 56, 0.94);
+  border-top: 3px solid var(--pink);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color: var(--text);
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.card__reward {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+
+.card__plus {
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.card__details {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #dde0f2;
+}
+
+/* ---------- partner view ---------- */
+
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hud {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: 16px;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  background: rgba(27, 32, 56, 0.9);
+  border: 1px solid var(--line);
+}
+
+.hud .kicker {
+  margin: 0;
+}
+
+.hud__from {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hud__place {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.game__bar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(calc(100% - 32px), 440px);
+}
+
+.game__bar .btn {
+  flex: 1;
+  min-height: 52px;
+  font-size: 20px;
+}
+
+.game__bar .send__error {
+  width: 100%;
+  text-align: center;
+  background: var(--navy);
+  padding: 6px;
+}
+
+.passed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, rgba(10, 12, 24, 0.55), rgba(10, 12, 24, 0.15) 70%);
+  animation: fade 300ms ease-out both;
+}
+
+.passed__inner {
+  text-align: center;
+  animation: passed-in 700ms cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+.passed__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(48px, 12vw, 104px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+}
+
+.passed__reward {
+  margin: 12px 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 34px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.passed__reward .hearts {
+  filter: drop-shadow(2px 2px 0 #000);
+}
+
+.passed__sub {
+  margin: 6px 0 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes passed-in {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 760px) {
+  /* Phone: the map fills the screen and the panel becomes a bottom sheet over it. */
+  .send {
+    display: block;
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .send__map {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    height: var(--sheet-max);
+    transform: translate3d(0, calc(var(--sheet-max) - var(--sheet-init)), 0);
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: 0 -10px 30px rgba(6, 8, 20, 0.45), 0 -1px 0 rgba(255, 255, 255, 0.06);
+    will-change: transform;
+    overflow: hidden;
+  }
+
+  .sheet__head {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+
+  .sheet[data-dragging] .sheet__head {
+    cursor: grabbing;
+  }
+
+  .sheet__handle {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: inherit;
+  }
+
+  .sheet__handle span {
+    width: 40px;
+    height: 5px;
+    border-radius: 0;
+    background: #4a5380;
+    transition: background var(--fast), width var(--med) var(--ease-out);
+  }
+
+  .sheet__handle:hover span,
+  .sheet__handle:focus-visible span,
+  .sheet[data-dragging] .sheet__handle span {
+    width: 52px;
+    background: #6b75a8;
+  }
+
+  .sheet__foot,
+  .only-wide {
+    display: none;
+  }
+
+  .only-phone {
+    display: inline-flex;
+  }
+
+  p.only-phone {
+    display: block;
+  }
+
+  .send__header {
+    align-items: center;
+    padding: 2px 18px 10px;
+  }
+
+  .send__header .title {
+    font-size: 30px;
+  }
+
+  .dash__header {
+    padding: 4px 18px 12px;
+  }
+
+  .tabs {
+    padding: 0 18px;
+  }
+
+  .fields,
+  .panel-body {
+    padding: 14px 18px 24px;
+  }
+
+  /* The docked quest card rides on top of the sheet. */
+  .send .questmap__sheet {
+    bottom: calc(var(--sheet-h, 0px) + 12px);
+  }
+
+  .questmap__hint {
+    font-size: 18px;
+  }
+
+  .card__title {
+    font-size: 21px;
+  }
+
+  .card__details {
+    font-size: 14px;
+  }
+
+  .hud__from {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------- accounts, dashboard, friends ---------- */
+
+.stack {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.start__switch {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.note--ok {
+  color: var(--ok);
+}
+
+.handle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.handle-input {
+  position: relative;
+  flex: 1;
+}
+
+.handle-input > span {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.handle-input input {
+  padding-left: 28px;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.avatar--empty {
+  background: #f9a8d4;
+  color: var(--pink-ink);
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.dash__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 16px;
+}
+
+.me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.me__text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.me__text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.me__text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.me:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tabs {
+  display: flex;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  margin-bottom: -1px;
+  border: 0;
+  background: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tab:first-child {
+  padding-left: 0;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab--on {
+  color: var(--text);
+}
+
+.tab__count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--pink);
+  color: var(--pink-ink);
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.panel-body {
+  padding: 18px 22px 28px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cfd3ea;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 8px 8px 10px;
+  background: var(--navy-2);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.row--btn:hover {
+  border-color: #59628f;
+}
+
+.row--on {
+  border-color: var(--pink);
+  background: var(--navy-3);
+}
+
+.row--done .row__body strong {
+  color: var(--muted);
+}
+
+.row__body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.row__body strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row__sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.row__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* A friend row: the person is a button that shows your quests together on the map. */
+.row--pick {
+  padding: 0 8px 0 0;
+}
+
+.row--pick:hover {
+  border-color: #59628f;
+}
+
+.row--pick.row--on {
+  border-color: var(--pink);
+}
+
+.row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 8px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row__main:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: -2px;
+}
+
+.friend-quests {
+  margin: 0 0 6px 18px;
+}
+
+.friend-quests > .muted {
+  margin: 4px 0 0;
+}
+
+.sent__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  background: var(--navy);
+  color: var(--pink);
+}
+
+.badge {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.badge--opened {
+  color: var(--warn);
+}
+
+.badge--completed {
+  color: var(--ok);
+}
+
+.badge--new {
+  color: var(--pink);
+}
+
+.badge--live {
+  color: var(--pink);
+}
+
+.badge--ended {
+  color: var(--danger);
+}
+
+/* ---------- time-limited quests ---------- */
+
+.timer {
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.timer--upcoming {
+  color: var(--warn);
+}
+
+.timer--live {
+  color: var(--pink);
+}
+
+.timer--ended {
+  color: var(--danger);
+}
+
+.row__timer {
+  font-weight: 600;
+}
+
+.card__time,
+.hud__time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 13px;
+  color: #cfd3ea;
+}
+
+.card__time {
+  margin: 8px 0 0;
+}
+
+.card__time .timer,
+.hud__time .timer {
+  margin-left: 4px;
+}
+
+.hud__time {
+  margin: 4px 0 0;
+}
+
+.when__start {
+  margin-top: 10px;
+  color-scheme: dark;
+}
+
+.field .chips {
+  margin-top: 0;
+}
+
+.field .chips + .chips,
+.field .when__start + .chips {
+  margin-top: 10px;
+}
+
+.when__summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- notifications ---------- */
+
+.notify {
+  position: relative;
+  margin-left: auto;
+  display: flex;
+}
+
+.notify__btn {
+  position: relative;
+}
+
+.notify__btn--granted {
+  color: var(--pink);
+}
+
+.notify__btn--denied,
+.notify__btn--muted {
+  color: var(--muted);
+}
+
+.notify__dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  background: var(--pink);
+}
+
+.notify__note {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 2;
+  padding: 4px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--navy-3);
+  border: 1px solid var(--line);
+}
+
+.icon-btn--ok {
+  color: var(--ok);
+}
+
+.empty {
+  padding: 28px 0;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.empty .subtitle {
+  margin: 0;
+}
+
+.add-friend__row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-friend .btn {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--navy-2);
+  font-size: 14px;
+}
+
+.person:hover {
+  border-color: #59628f;
+}
+
+.person--on {
+  border-color: var(--pink);
+  background: var(--navy-3);
+  box-shadow: inset 0 0 0 1px var(--pink);
+}
+
+.card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hud {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hud__back {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -2px 0 0 -6px;
+  color: var(--muted);
+}
+
+.hud__back:hover {
+  color: var(--text);
+  background: var(--navy-3);
+}
+
+.qm__pin--click {
+  cursor: pointer;
+}
+
+.qm__pin--done {
+  opacity: 0.55;
+}
+
+.qm__pin--done .qm__icon {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+/* Narrow maps: the card docks along the bottom of the map instead of beside the pin. */
+.questmap__sheet {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  max-width: 460px;
+  margin-inline: auto;
+  animation: sheet-in 260ms ease-out both;
+}
+
+.game .questmap__sheet {
+  bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+/* Docked, the map strip is short: show two and a half rows so the pin stays in view
+   and the cut-off row says there's more to scroll. */
+.questmap__sheet .spot--attached .spot__list {
+  max-height: 94px;
+}
+
+.questmap--narrow .maplibregl-ctrl-bottom-right {
+  top: 8px;
+  bottom: auto;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+
+/* ---------- sheet (shared) ---------- */
+
+.sheet__head {
+  flex: none;
+}
+
+.sheet__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* Fades the top edge once content scrolls under the header. */
+.sheet__body[data-scrolled] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18px);
+}
+
+.sheet__foot {
+  flex: none;
+}
+
+/* ---------- motion ---------- */
+
+.tabs {
+  position: relative;
+}
+
+.tab {
+  transition: color var(--fast);
+}
+
+.tabs__ink {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--pink);
+  transition: transform 320ms var(--ease-out), width 320ms var(--ease-out);
+}
+
+.tab__count {
+  animation: pop 320ms var(--ease-pop) both;
+}
+
+.tab-pane {
+  animation: pane-in 280ms var(--ease-out) both;
+}
+
+.rows > li {
+  animation: row-in 360ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+.row,
+.chip,
+.tile,
+.person,
+.icon-btn,
+.link,
+input,
+textarea {
+  transition:
+    background-color var(--fast) ease,
+    border-color var(--fast) ease,
+    color var(--fast) ease,
+    box-shadow var(--fast) ease,
+    transform var(--fast) var(--ease-out);
+}
+
+.btn {
+  transition:
+    background-color var(--fast) ease,
+    border-color var(--fast) ease,
+    color var(--fast) ease,
+    transform 160ms var(--ease-out),
+    opacity var(--fast) ease;
+}
+
+.btn:active:not(:disabled),
+.chip:active,
+.tile:active,
+.person:active,
+.row--btn:active {
+  transform: scale(0.97);
+}
+
+.tile--on,
+.chip--on,
+.person--on {
+  animation: pop 260ms var(--ease-pop);
+}
+
+.results,
+.note,
+.send__error,
+.picked {
+  animation: fade-up 220ms var(--ease-out) both;
+}
+
+.qm__pin {
+  transition: transform 220ms var(--ease-pop);
+  transform-origin: 50% 100%;
+}
+
+.qm__pin--click:hover {
+  transform: scale(1.12);
+}
+
+.qm--selected .qm__pin {
+  transform: scale(1.14);
+}
+
+.qm__card {
+  animation: card-in 320ms var(--ease-out) both;
+}
+
+.questmap__sheet {
+  animation: sheet-in 320ms var(--ease-out) both;
+}
+
+.questmap__loading {
+  animation: fade-up 300ms var(--ease-out) both;
+}
+
+.questmap__hint {
+  animation: hint-in 500ms 200ms var(--ease-out) both;
+}
+
+.passed {
+  animation-duration: 360ms;
+}
+
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.98);
+  }
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+/* ---------- page transitions (React <ViewTransition>) ---------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation:
+    160ms ease-in both vt-fade reverse,
+    360ms var(--ease-in-out) both vt-slide reverse;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation:
+    240ms ease-out 120ms both vt-fade,
+    360ms var(--ease-out) both vt-slide;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide: -48px;
+}
+
+::view-transition-new(.nav-forward) {
+  --slide: 48px;
+}
+
+::view-transition-old(.nav-back) {
+  --slide: 48px;
+}
+
+::view-transition-new(.nav-back) {
+  --slide: -48px;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--slide) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
