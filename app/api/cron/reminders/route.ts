@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { processReminders } from "@/lib/reminders";
 
 /**
- * Sends due timed-quest reminders. Vercel Cron calls this every minute (see vercel.json) with
+ * Sends due timed-quest reminders. Vercel Cron calls this once a day (see vercel.json; open apps also nudge the queue) with
  * "Authorization: Bearer $CRON_SECRET". Without CRON_SECRET it only answers in development.
  */
 export async function GET(req: Request) {

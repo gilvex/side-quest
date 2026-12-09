@@ -96,8 +96,8 @@ export async function getUser(id: string): Promise<PublicUser | null> {
 
 export async function getUsers(ids: string[]): Promise<Map<string, PublicUser>> {
   const unique = [...new Set(ids)];
-  const users = await Promise.all(unique.map(getUser));
-  return new Map(users.filter((u): u is PublicUser => !!u).map((u) => [u.id, u]));
+  const users = await kv.getMany<User>(unique.map(userKey));
+  return new Map(users.filter((u): u is User => !!u).map((u) => [u.id, toPublic(u)]));
 }
 
 export async function getUserByHandle(handle: string): Promise<PublicUser | null>;
@@ -117,7 +117,10 @@ export async function updateProfile(id: string, input: Record<string, unknown>):
   if ("avatar" in input) patch.avatar = v.avatar(input.avatar);
   const u = await kv.update<User>(userKey(id), (cur) => (cur ? { ...cur, ...patch } : null));
   if (!u) throw new v.HttpError(404, "Account not found.");
-  return toPublic(u);
+  const pub = toPublic(u);
+  // Keep this instance's cached sessions for the account in step with the new name or avatar.
+  for (const e of sessionCache.values()) if (e.user.id === id) e.user = pub;
+  return pub;
 }
 
 // ---------- sessions ----------
@@ -131,13 +134,28 @@ export async function createSession(userId: string): Promise<string> {
   return token;
 }
 
+/** Recently checked sessions, per server instance: an open app polls every 30s, so most checks are repeats. */
+const SESSION_CACHE_MS = 60_000;
+const sessionCache = new Map<string, { user: PublicUser; until: number }>();
+
 export async function userForSession(token: string | undefined): Promise<PublicUser | null> {
   if (!token) return null;
-  const s = await kv.get<Session>(sessionKey(sha256(token)));
-  if (!s || s.expiresAt < Date.now()) return null;
-  return getUser(s.userId);
+  const hash = sha256(token);
+  const now = Date.now();
+  const hit = sessionCache.get(hash);
+  if (hit && hit.until > now) return hit.user;
+  const s = await kv.get<Session>(sessionKey(hash));
+  if (!s || s.expiresAt < now) return null;
+  const user = await getUser(s.userId);
+  if (user) {
+    if (sessionCache.size > 5_000) sessionCache.clear();
+    sessionCache.set(hash, { user, until: Math.min(now + SESSION_CACHE_MS, s.expiresAt) });
+  }
+  return user;
 }
 
 export async function deleteSession(token: string | undefined) {
-  if (token) await kv.del(sessionKey(sha256(token)));
+  if (!token) return;
+  sessionCache.delete(sha256(token));
+  await kv.del(sessionKey(sha256(token)));
 }

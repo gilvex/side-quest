@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { acceptFriend, addFriend, friendsView, removeFriend } from "@/lib/friends";
+import { rateLimit } from "@/lib/ratelimit";
 import { badInput } from "@/lib/validate";
 import { readJson, route } from "../_util";
 
@@ -16,7 +17,10 @@ export const POST = (req: Request) =>
     const me = await requireUser();
     const { handle, action } = await readJson(req);
     let result: string = action as string;
-    if (action === "add") result = await addFriend(me, handle);
+    if (action === "add") {
+      await rateLimit("friend", me.id, 40, 3600);
+      result = await addFriend(me, handle);
+    }
     else if (action === "accept") await acceptFriend(me, handle);
     else if (action === "remove") await removeFriend(me, handle);
     else throw badInput("Unknown action.");

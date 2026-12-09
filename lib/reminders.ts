@@ -43,6 +43,18 @@ export async function scheduleReminders(q: QuestWithPeople) {
  * Sends the reminders that are due. Safe to call often and from several places at once:
  * a short lock skips overlapping runs, and each reminder is claimed before it is sent.
  */
+let lastTick = 0;
+
+/**
+ * Open apps poll the quest list; each poll may nudge the reminder queue, but a server instance does so at
+ * most once a minute (reminders are kept per minute), which keeps Redis use flat however many people are on.
+ */
+export async function tickReminders(now = Date.now()) {
+  if (now - lastTick < MIN) return;
+  lastTick = now;
+  await processReminders(now);
+}
+
 export async function processReminders(now = Date.now()) {
   if (!(await kv.setIfAbsent(LOCK, now, { ttlSeconds: 20 }))) return { skipped: true, sent: 0 };
   let sent = 0;

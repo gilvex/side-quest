@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { dueAlerts } from "@/lib/alerts";
-import { api } from "@/lib/client";
+import { fetchQuestLists, pageVisible } from "@/lib/client";
 import { hasPush, notify, notifyState, syncPush } from "@/lib/notify";
 import type { QuestLists } from "@/lib/types";
 
@@ -43,7 +43,7 @@ export default function Notifier({ userId }: { userId: string }) {
       if (busy) return;
       busy = true;
       try {
-        const lists = await api<QuestLists>("/api/quests");
+        const lists = await fetchQuestLists();
         if (stopped) return;
         const now = Date.now();
         const raw = localStorage.getItem(storeKey);
@@ -66,8 +66,9 @@ export default function Notifier({ userId }: { userId: string }) {
     }
 
     check();
-    const t = setInterval(check, CHECK_MS);
-    const onVisible = () => document.visibilityState === "visible" && check();
+    // Only while the page is on screen: with the app in the background, push (where available) takes over.
+    const t = setInterval(() => pageVisible() && check(), CHECK_MS);
+    const onVisible = () => pageVisible() && check();
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       stopped = true;

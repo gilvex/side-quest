@@ -30,17 +30,18 @@ async function withPeople(quests: Quest[]): Promise<QuestWithPeople[]> {
 }
 
 async function load(ids: string[]): Promise<Quest[]> {
-  const quests = await Promise.all(ids.map((id) => kv.get<Quest>(questKey(id))));
+  const quests = await kv.getMany<Quest>(ids.map(questKey));
   return quests.filter((q): q is Quest => !!q);
 }
 
+/** Three Redis commands however many quests there are: the two id lists, the quests, the people. */
 export async function questLists(userId: string): Promise<QuestLists> {
-  const [inboxIds, sentIds] = await Promise.all([
-    kv.get<string[]>(inboxKey(userId)),
-    kv.get<string[]>(sentKey(userId)),
-  ]);
-  const [inbox, sent] = await Promise.all([withPeople(await load(inboxIds ?? [])), withPeople(await load(sentIds ?? []))]);
-  return { inbox, sent };
+  const [inboxIds, sentIds] = await kv.getMany<string[]>([inboxKey(userId), sentKey(userId)]);
+  const inboxList = inboxIds ?? [];
+  const all = await load([...inboxList, ...(sentIds ?? [])]);
+  const withP = await withPeople(all);
+  const inInbox = new Set(inboxList);
+  return { inbox: withP.filter((q) => inInbox.has(q.id)), sent: withP.filter((q) => !inInbox.has(q.id)) };
 }
 
 /** Optional time window: a duration, starting now or at a chosen time. */

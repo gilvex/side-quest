@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
-import { api } from "@/lib/client";
+import { api, fetchQuestLists, pageVisible } from "@/lib/client";
 import type {
   FriendsView,
   PublicUser,
@@ -36,6 +36,10 @@ const QuestMap = dynamic(() => import("./QuestMap"), {
 });
 
 export type Tab = "inbox" | "sent" | "friends";
+
+/** How often an open dashboard refreshes quests, and friends (which change less). */
+const QUESTS_POLL_MS = 30_000;
+const FRIENDS_POLL_MS = 60_000;
 
 const INBOX_STATUS: Record<QuestStatus, string> = {
   sent: "New",
@@ -136,23 +140,30 @@ export default function Dashboard({
     [list, now, user.id, badgeFor],
   );
 
-  const refresh = useCallback(async () => {
+  /** `poll`: a background refresh. It may reuse a fetch the notifier just made, and loads friends at most once a minute. */
+  const friendsAt = useRef(0);
+  const refresh = useCallback(async (poll = false) => {
     try {
+      const wantFriends = !poll || Date.now() - friendsAt.current >= FRIENDS_POLL_MS;
       const [q, f] = await Promise.all([
-        api<QuestLists>("/api/quests"),
-        api<FriendsView>("/api/friends"),
+        fetchQuestLists(poll ? 10_000 : 0),
+        wantFriends ? api<FriendsView>("/api/friends") : null,
       ]);
       setQuests(q);
-      setFriends(f);
+      if (f) {
+        friendsAt.current = Date.now();
+        setFriends(f);
+      }
     } catch {}
   }, []);
 
+  // Refresh while the page is on screen, and right away when it comes back; hidden tabs don't poll.
   useEffect(() => {
-    const onVisible = () => document.visibilityState === "visible" && refresh();
-    document.addEventListener("visibilitychange", onVisible);
-    const t = setInterval(onVisible, 20_000);
+    const tick = () => pageVisible() && refresh(true);
+    document.addEventListener("visibilitychange", tick);
+    const t = setInterval(tick, QUESTS_POLL_MS);
     return () => {
-      document.removeEventListener("visibilitychange", onVisible);
+      document.removeEventListener("visibilitychange", tick);
       clearInterval(t);
     };
   }, [refresh]);

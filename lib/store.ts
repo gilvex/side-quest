@@ -9,10 +9,14 @@ import path from "path";
  */
 export interface KV {
   get<T>(key: string): Promise<T | null>;
+  /** Several keys in one round trip (one Redis command), in order. */
+  getMany<T>(keys: string[]): Promise<(T | null)[]>;
   set(key: string, value: unknown, opts?: { ttlSeconds?: number }): Promise<void>;
   /** Sets only if the key doesn't exist. Returns true if it was set. */
   setIfAbsent(key: string, value: unknown, opts?: { ttlSeconds?: number }): Promise<boolean>;
   del(key: string): Promise<void>;
+  /** Adds one and returns the new count; a new key expires after `ttlSeconds`. */
+  incr(key: string, ttlSeconds: number): Promise<number>;
   /** Read-modify-write. Returning null deletes the key. Atomic in the file store; best-effort in Redis. */
   update<T>(key: string, fn: (current: T | null) => T | null): Promise<T | null>;
 }
@@ -34,6 +38,11 @@ function redisStore(url: string, token: string): KV {
       const raw = await cmd(["GET", key]);
       return typeof raw === "string" ? (JSON.parse(raw) as T) : null;
     },
+    async getMany<T>(keys: string[]) {
+      if (!keys.length) return [];
+      const raw = (await cmd(["MGET", ...keys])) as (string | null)[];
+      return raw.map((r) => (typeof r === "string" ? (JSON.parse(r) as T) : null));
+    },
     async set(key, value, opts) {
       const args: (string | number)[] = ["SET", key, JSON.stringify(value)];
       if (opts?.ttlSeconds) args.push("EX", opts.ttlSeconds);
@@ -46,6 +55,11 @@ function redisStore(url: string, token: string): KV {
     },
     async del(key) {
       await cmd(["DEL", key]);
+    },
+    async incr(key, ttlSeconds) {
+      const n = Number(await cmd(["INCR", key]));
+      if (n === 1) await cmd(["EXPIRE", key, ttlSeconds]);
+      return n;
     },
     async update<T>(key: string, fn: (current: T | null) => T | null) {
       const next = fn(await store.get<T>(key));
@@ -95,6 +109,11 @@ function fileStore(): KV {
 
   return {
     get: <T,>(key: string) => locked(async () => read<T>(await load(), key)),
+    getMany: <T,>(keys: string[]) =>
+      locked(async () => {
+        const db = await load();
+        return keys.map((k) => read<T>(db, k));
+      }),
     set: (key, value, opts) =>
       locked(async () => {
         const db = await load();
@@ -114,6 +133,15 @@ function fileStore(): KV {
         const db = await load();
         delete db[key];
         await save(db);
+      }),
+    incr: (key, ttlSeconds) =>
+      locked(async () => {
+        const db = await load();
+        const cur = read<number>(db, key);
+        const n = (cur ?? 0) + 1;
+        db[key] = { v: n, exp: cur == null ? Date.now() + ttlSeconds * 1000 : db[key].exp };
+        await save(db);
+        return n;
       }),
     update: <T,>(key: string, fn: (current: T | null) => T | null) =>
       locked(async () => {
