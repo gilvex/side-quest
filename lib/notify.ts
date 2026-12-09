@@ -123,7 +123,13 @@ export function onNotifyChange(cb: () => void) {
 
 export async function notify(title: string, opts: { body?: string; url: string; tag: string }) {
   if (notifyState() !== "granted") return;
-  const options: NotificationOptions = { body: opts.body, tag: opts.tag, data: { url: opts.url } };
+  const options: NotificationOptions = {
+    body: opts.body,
+    tag: opts.tag,
+    icon: "/icons/icon-192.png",
+    badge: "/icons/badge-96.png",
+    data: { url: opts.url },
+  };
   const reg = await registerWorker();
   if (reg) return reg.showNotification(title, options);
   const n = new Notification(title, options);

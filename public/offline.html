@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b2038" />
+    <title>Side Quest · Offline</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: #1b2038;
+        color: #eef0fb;
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      main {
+        width: min(100%, 300px);
+      }
+      img {
+        display: block;
+        width: 56px;
+        height: 56px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        margin: 0;
+        font: 800 34px/1 "Arial Narrow", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+      p {
+        margin: 10px 0 22px;
+        color: #9aa1c2;
+      }
+      button {
+        width: 100%;
+        min-height: 44px;
+        border: 0;
+        border-radius: 2px;
+        background: #f472b6;
+        color: #2a0f22;
+        font: 800 18px "Arial Narrow", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icons/icon-192.png" alt="" />
+      <h1>You're offline</h1>
+      <p>Side Quest needs a connection to load your quests. It opens again as soon as you're back online.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+    <script>
+      // Come back by itself when the connection returns.
+      addEventListener("online", () => location.reload());
+    </script>
+  </body>
+</html>

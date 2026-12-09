@@ -1,6 +1,51 @@
-// Side Quest service worker: shows notifications and opens the right quest when one is tapped.
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+// Side Quest service worker: shows notifications, opens the right quest when one is tapped,
+// and shows an offline page instead of the browser's error when there's no connection.
+const CACHE = "sq-offline-v1";
+const OFFLINE = "/offline.html";
+const ICON = "/icons/icon-192.png";
+const BADGE = "/icons/badge-96.png";
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll([OFFLINE, ICON, BADGE]))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      // Drop caches from older versions of this worker.
+      for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+      // Start page loads in parallel with the worker booting, so it adds no delay.
+      if (self.registration.navigationPreload) await self.registration.navigationPreload.enable();
+      await self.clients.claim();
+    })(),
+  );
+});
+
+// Pages always come from the network (quests are live data); only a failed page load gets the offline page.
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.mode === "navigate") {
+    event.respondWith(
+      (async () => {
+        try {
+          return (await event.preloadResponse) || (await fetch(request));
+        } catch {
+          return (await caches.match(OFFLINE)) || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+  // The offline page's own icon, while offline.
+  if (request.method === "GET" && new URL(request.url).pathname === ICON) {
+    event.respondWith(fetch(request).catch(async () => (await caches.match(ICON)) || Response.error()));
+  }
+});
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
@@ -33,6 +78,8 @@ self.addEventListener("push", (event) => {
       body: data.body,
       // Same tag as the in-page notifier, so one alert never shows twice on a device.
       tag: data.tag,
+      icon: ICON,
+      badge: BADGE,
       data: { url: data.url || "/" },
     }),
   );

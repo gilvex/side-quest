@@ -24,6 +24,7 @@ import { useNow } from "@/lib/useNow";
 import Avatar from "./Avatar";
 import Notifier from "./Notifier";
 import NotifyButton from "./NotifyButton";
+import InstallButton from "./InstallButton";
 import FriendsPanel from "./FriendsPanel";
 import QuestCard from "./QuestCard";
 import Sheet, { type SheetHandle } from "./Sheet";
@@ -335,6 +336,7 @@ export default function Dashboard({
                   <span>@{user.handle}</span>
                 </span>
               </Link>
+              <InstallButton />
               <NotifyButton />
               <Link
                 href="/new"

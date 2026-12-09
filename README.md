@@ -33,6 +33,15 @@ People turn notifications on with the bell on the dashboard (or when sending a t
 - **Timed reminders** wait in a queue and go out when `/api/cron/reminders` runs. `vercel.json` schedules it once a day (09:00 UTC), the most often Vercel's Hobby plan allows; set `CRON_SECRET` in the project and Vercel sends it automatically. For on-time reminders, run it every minute: change the schedule to `* * * * *` on a Pro plan, or call the route every minute from an external scheduler with `Authorization: Bearer <CRON_SECRET>`. Open apps also give the queue a nudge each time they refresh, so in local development reminders go out while the app is open. Reminders more than 30 minutes late are dropped.
 - **iPhone and iPad** only allow web push for sites added to the home screen.
 
+## Install as an app
+
+Side Quest is a Progressive Web App: it installs with its own icon and window, and installed copies get notifications like any app, even when closed.
+
+- **Chrome, Edge and Android:** the download button in the dashboard header opens the browser's install dialog (it only shows when the browser offers installing). Browsers also offer it from their own menus.
+- **iPhone and iPad:** the same button explains Share → Add to Home Screen. Notifications only work in the installed app there (iOS 16.4 or later).
+- **Offline:** pages always load from the network; without a connection the service worker shows a small offline page that reloads when the connection returns.
+- **Files:** `app/manifest.ts` (the web app manifest), `public/sw.js` (service worker), `public/offline.html`, and the icons in `public/icons/` plus `app/icon.svg` and `app/apple-icon.png`. They are drawn by `node scripts/make-icons.mjs`, which uses the `sharp` package that comes with Next.js.
+
 ## How it works
 
 - **Accounts:** a unique @handle (3–20 letters, numbers or underscores), a display name and a password (hashed with scrypt). Signing in sets an httpOnly session cookie that lasts 30 days; only a hash of the token is stored. After 10 failed logins, a handle is locked for 15 minutes.
