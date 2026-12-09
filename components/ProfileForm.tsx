@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { api } from "@/lib/client";
 import { dropPush } from "@/lib/notify";
-import { toAvatar } from "@/lib/avatar";
 import type { PublicUser } from "@/lib/types";
 import Avatar from "./Avatar";
+import AvatarCropper from "./AvatarCropper";
 
 export default function ProfileForm({ user }: { user: PublicUser }) {
   const router = useRouter();
@@ -15,15 +15,16 @@ export default function ProfileForm({ user }: { user: PublicUser }) {
   const [avatar, setAvatar] = useState(user.avatar);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [framing, setFraming] = useState<File | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  async function pick(file: File | undefined) {
+  function pick(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    // Clear it so choosing the same photo again still opens the framer.
+    input.value = "";
     if (!file) return;
-    try {
-      setAvatar(await toAvatar(file));
-    } catch {
-      setMsg({ ok: false, text: "Couldn't open that photo. Choose another image." });
-    }
+    setMsg(null);
+    setFraming(file);
   }
 
   async function save(e: React.FormEvent) {
@@ -77,10 +78,24 @@ export default function ProfileForm({ user }: { user: PublicUser }) {
                   Remove
                 </button>
               )}
-              <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} />
+              <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => pick(e.currentTarget)} />
             </div>
           </div>
         </div>
+        {framing && (
+          <AvatarCropper
+            file={framing}
+            onApply={(dataUrl) => {
+              setAvatar(dataUrl);
+              setFraming(null);
+            }}
+            onCancel={() => setFraming(null)}
+            onError={() => {
+              setFraming(null);
+              setMsg({ ok: false, text: "Couldn't open that photo. Choose another image." });
+            }}
+          />
+        )}
         {msg && <p className={msg.ok ? "note note--ok" : "send__error"}>{msg.text}</p>}
         <button className="btn btn--primary btn--block" disabled={busy}>
           {busy ? "Saving…" : "Save"}

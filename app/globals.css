@@ -1581,6 +1581,95 @@ textarea {
   width: 100%;
 }
 
+/* Profile pic framing: drag/zoom a new photo inside a circle before it's used. */
+.crop {
+  width: min(100% - 24px, 380px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.crop::backdrop {
+  background: rgba(10, 12, 26, 0.78);
+}
+
+.crop[open] {
+  animation: card-in 280ms var(--ease-out) both;
+}
+
+.crop__body .card__title {
+  font-size: 28px;
+}
+
+.crop__stage {
+  position: relative;
+  margin-top: 12px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--navy);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.crop__stage:active {
+  cursor: grabbing;
+}
+
+.crop__stage:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.crop__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Everything outside the circle is dimmed, like the final round avatar. */
+.crop__ring {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(238, 240, 251, 0.9),
+    0 0 0 999px rgba(10, 12, 26, 0.62);
+  pointer-events: none;
+}
+
+.crop__zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.crop__zoom input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--pink);
+}
+
+.crop__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.crop__actions .link {
+  margin-right: auto;
+}
+
 .notify__note {
   position: absolute;
   top: calc(100% + 4px);
