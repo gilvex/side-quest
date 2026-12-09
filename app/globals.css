@@ -2026,6 +2026,27 @@ textarea {
   --slide: -48px;
 }
 
+/* Sliding pages stay above the map's layer. */
+::view-transition-group(.nav-forward),
+::view-transition-group(.nav-back) {
+  z-index: 1;
+}
+
+/* Page to page with a map on both (<QuestMap>'s shared "questmap" transition): it's the same map,
+   already drawn, so it holds still under the sliding panels and shows the new page's map at once,
+   with no slide and no cross-fade through the dark background. */
+::view-transition-group(.map-stay) {
+  animation-duration: 0s;
+}
+
+::view-transition-old(.map-stay) {
+  display: none;
+}
+
+::view-transition-new(.map-stay) {
+  animation: none;
+}
+
 @keyframes vt-fade {
   from {
     opacity: 0;

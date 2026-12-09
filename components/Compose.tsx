@@ -229,8 +229,9 @@ export default function Compose({ me, friends, initialTo }: Props) {
       <Sheet
         className="send__panel"
         label="New quest"
-        snaps={[0.44, 0.92]}
-        initialSnap={0}
+        // Smallest: just the title and Send, so the whole map is free for dropping the pin.
+        snaps={[96, 0.44, 0.92]}
+        initialSnap={1}
         header={
           <header className="send__header">
             <div className="send__titles">
