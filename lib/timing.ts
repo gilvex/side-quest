@@ -16,9 +16,12 @@ export const MAX_LEAD_DAYS = 90;
 /** A recipient may still finish a quest this long after it ends (clock drift, last-second taps). */
 export const GRACE_MS = 5 * MIN;
 
+/** Screens read the clock in 15 s steps (useNow); a quest starting within one step counts as started. */
+const CLOCK_SLACK_MS = 15_000;
+
 export function phase(q: Timed, now: number): Phase | null {
   if (q.startsAt == null || q.endsAt == null) return null;
-  if (now < q.startsAt) return "upcoming";
+  if (now < q.startsAt - CLOCK_SLACK_MS) return "upcoming";
   if (now < q.endsAt) return "live";
   return "ended";
 }
