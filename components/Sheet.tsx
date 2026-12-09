@@ -45,6 +45,10 @@ interface Props {
 }
 
 const PHONE_QUERY = "(max-width: 760px)";
+/** Room kept between a field being typed in and the keyboard (or the bottom of the screen). */
+const TYPING_GAP = 40;
+/** Clearance under the header's fade when a field has to scroll down into view. */
+const TOP_GAP = 24;
 const FLICK = 0.45; // px/ms
 const SAMPLE_MS = 80;
 
@@ -172,7 +176,13 @@ const Sheet = forwardRef<SheetHandle, Props>(function Sheet(
       }
     };
     sync();
-    const onResize = () => m.current.phone && !m.current.drag && (measure(), apply(yFor(m.current.snap)));
+    const onResize = () => {
+      const s = m.current;
+      if (!s.phone || s.drag) return;
+      measure();
+      apply(yFor(s.snap));
+      if (bodyRef.current) bodyRef.current.style.paddingBottom = `${yFor(s.snap) + 24}px`;
+    };
     mq.addEventListener("change", sync);
     window.addEventListener("resize", onResize);
     return () => {
@@ -321,6 +331,47 @@ const Sheet = forwardRef<SheetHandle, Props>(function Sheet(
       body.removeEventListener("touchcancel", tend);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // While typing, keep the field a little above the keyboard: on focus, while the keyboard slides in
+  // (the screen resizes), and as the text grows. A field that already sits clear of it stays where it is.
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body) return;
+    const vv = window.visualViewport;
+    let raf = 0;
+    const keep = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = document.activeElement;
+        if (!(el instanceof HTMLElement) || !body.contains(el)) return;
+        if (!el.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]), textarea, [contenteditable]"))
+          return;
+        // The part of the list that can be seen: inside the sheet, above the keyboard and the screen's edge.
+        const view = body.getBoundingClientRect();
+        const top = Math.max(view.top, vv?.offsetTop ?? 0) + TOP_GAP;
+        const bottom = Math.min(view.bottom, vv ? vv.offsetTop + vv.height : window.innerHeight) - TYPING_GAP;
+        const r = el.getBoundingClientRect();
+        let dy = 0;
+        if (r.height > bottom - top) dy = r.top - top; // taller than the space: show where it starts
+        else if (r.bottom > bottom) dy = r.bottom - bottom;
+        else if (r.top < top) dy = r.top - top;
+        if (Math.abs(dy) > 1) body.scrollBy({ top: dy, behavior: "smooth" });
+      });
+    };
+    // A short wait on focus lets the keyboard start opening (and the browser's own scroll run) first.
+    const onFocus = () => setTimeout(keep, 60);
+    body.addEventListener("focusin", onFocus);
+    body.addEventListener("input", keep);
+    vv?.addEventListener("resize", keep);
+    window.addEventListener("resize", keep);
+    return () => {
+      cancelAnimationFrame(raf);
+      body.removeEventListener("focusin", onFocus);
+      body.removeEventListener("input", keep);
+      vv?.removeEventListener("resize", keep);
+      window.removeEventListener("resize", keep);
+    };
   }, []);
 
   // Fade the top edge once the body scrolls.

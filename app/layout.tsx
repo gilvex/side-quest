@@ -20,6 +20,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // When the on-screen keyboard opens, shrink the page to the space above it (Android browsers) instead of
+  // sliding the whole page up, so the drawer stays put and only its list scrolls.
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
