@@ -104,20 +104,31 @@ export async function questFor(userId: string, id: string): Promise<QuestWithPeo
 }
 
 /** Only the recipient can open or complete a quest. */
-export async function advanceQuest(userId: string, id: string, action: "open" | "complete"): Promise<Quest> {
+/** `changed` is false when the quest was already opened or completed (repeat calls are harmless). */
+export async function advanceQuest(
+  userId: string,
+  id: string,
+  action: "open" | "complete",
+): Promise<{ quest: Quest; changed: boolean }> {
   const now = Date.now();
+  let changed = false;
   const q = await kv.update<Quest>(questKey(id), (cur) => {
+    changed = false; // the update may be retried
     if (!cur || cur.toId !== userId) return cur;
-    if (action === "open" && cur.status === "sent") return { ...cur, status: "opened", openedAt: now };
+    if (action === "open" && cur.status === "sent") {
+      changed = true;
+      return { ...cur, status: "opened", openedAt: now };
+    }
     if (action === "complete" && cur.status !== "completed") {
       if (cur.endsAt != null && now > cur.endsAt + GRACE_MS) return cur; // time's up
+      changed = true;
       return { ...cur, status: "completed", openedAt: cur.openedAt ?? now, completedAt: now };
     }
     return cur;
   });
   if (!q || q.toId !== userId) throw new v.HttpError(404, "Quest not found.");
   if (action === "complete" && q.status !== "completed") throw new v.HttpError(409, "Time's up: this quest has ended.");
-  return q;
+  return { quest: q, changed };
 }
 
 /** The sender deletes the quest for both sides; the recipient only hides it from their inbox. */

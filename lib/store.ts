@@ -19,6 +19,8 @@ export interface KV {
   incr(key: string, ttlSeconds: number): Promise<number>;
   /** Read-modify-write. Returning null deletes the key. Atomic in the file store; best-effort in Redis. */
   update<T>(key: string, fn: (current: T | null) => T | null): Promise<T | null>;
+  /** Adds values to the end of a list (one command); a new list expires after `ttlSeconds`. */
+  append(key: string, values: unknown[], ttlSeconds: number): Promise<void>;
 }
 
 function redisStore(url: string, token: string): KV {
@@ -60,6 +62,11 @@ function redisStore(url: string, token: string): KV {
       const n = Number(await cmd(["INCR", key]));
       if (n === 1) await cmd(["EXPIRE", key, ttlSeconds]);
       return n;
+    },
+    async append(key, values, ttlSeconds) {
+      if (!values.length) return;
+      const n = Number(await cmd(["RPUSH", key, ...values.map((v) => JSON.stringify(v))]));
+      if (n === values.length) await cmd(["EXPIRE", key, ttlSeconds]);
     },
     async update<T>(key: string, fn: (current: T | null) => T | null) {
       const next = fn(await store.get<T>(key));
@@ -132,6 +139,14 @@ function fileStore(): KV {
       locked(async () => {
         const db = await load();
         delete db[key];
+        await save(db);
+      }),
+    append: (key, values, ttlSeconds) =>
+      locked(async () => {
+        const db = await load();
+        const list = read<unknown[]>(db, key);
+        if (list) db[key].v = [...list, ...values];
+        else db[key] = { v: [...values], exp: Date.now() + ttlSeconds * 1000 };
         await save(db);
       }),
     incr: (key, ttlSeconds) =>

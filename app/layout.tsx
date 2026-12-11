@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Figtree } from "next/font/google";
 import "./globals.css";
 import AppSetup from "@/components/AppSetup";
+import Tracker from "@/components/Tracker";
 
 const display = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display" });
 const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <AppSetup />
+        <Tracker />
       </body>
     </html>
   );

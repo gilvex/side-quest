@@ -1,5 +1,6 @@
 import { after, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
+import { track } from "@/lib/events";
 import { createQuest, questLists } from "@/lib/quests";
 import { rateLimit } from "@/lib/ratelimit";
 import { pushAlert, scheduleReminders, tickReminders } from "@/lib/reminders";
@@ -20,6 +21,7 @@ export const POST = (req: Request) =>
     const quest = await createQuest(me, await readJson(req));
     // Queue reminders before answering so they survive; a failure here must not lose the quest.
     await scheduleReminders(quest).catch((err) => console.error("schedule reminders:", err));
+    track(me.id, "quest_sent", { quest: quest.id, to: quest.toId, type: quest.type, reward: quest.reward, timed: !!quest.startsAt });
     after(() => pushAlert(quest, quest.toId, "new").catch((err) => console.error("push:", err)));
     return NextResponse.json(quest, { status: 201 });
   });

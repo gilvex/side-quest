@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { startSession } from "@/lib/auth";
+import { track } from "@/lib/events";
 import { rateLimit, clientIp } from "@/lib/ratelimit";
 import { verifyLogin } from "@/lib/users";
 import { readJson, route } from "../../_util";
@@ -12,5 +13,6 @@ export const POST = (req: Request) =>
     const user = await verifyLogin(input);
     const res = NextResponse.json(user);
     await startSession(res, user.id);
+    track(user.id, "login");
     return res;
   });

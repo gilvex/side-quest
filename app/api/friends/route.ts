@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { acceptFriend, addFriend, friendsView, removeFriend } from "@/lib/friends";
+import { track } from "@/lib/events";
 import { rateLimit } from "@/lib/ratelimit";
 import { badInput } from "@/lib/validate";
 import { readJson, route } from "../_util";
@@ -24,5 +25,9 @@ export const POST = (req: Request) =>
     else if (action === "accept") await acceptFriend(me, handle);
     else if (action === "remove") await removeFriend(me, handle);
     else throw badInput("Unknown action.");
+    const other = String(handle ?? "").trim().replace(/^@/, "").toLowerCase().slice(0, 40);
+    // "add" that finds a waiting request from them makes you friends straight away.
+    const kind = action === "remove" ? "friend_remove" : action === "accept" || result === "friends" ? "friend_accept" : "friend_request";
+    track(me.id, kind, { handle: other });
     return NextResponse.json({ result, ...(await friendsView(me.id)) });
   });

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { addSubscription, pushPublicKey, removeSubscription } from "@/lib/push";
 import { badInput } from "@/lib/validate";
+import { track } from "@/lib/events";
 import { readJson, route } from "../_util";
 
 /** The server's public VAPID key, or null when push isn't set up. */
@@ -18,6 +19,7 @@ export const POST = (req: Request) =>
     if (!pushPublicKey) return NextResponse.json({ error: "Push isn't set up on this server." }, { status: 501 });
     const { subscription, replaces } = await readJson(req);
     await addSubscription(me.id, subscription, replaces);
+    if (!replaces) track(me.id, "push_on");
     return new NextResponse(null, { status: 204 });
   });
 
@@ -28,5 +30,6 @@ export const DELETE = (req: Request) =>
     const { endpoint } = await readJson(req);
     if (typeof endpoint !== "string" || !endpoint) throw badInput("Missing endpoint.");
     await removeSubscription(me.id, endpoint);
+    track(me.id, "push_off");
     return new NextResponse(null, { status: 204 });
   });

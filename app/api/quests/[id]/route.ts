@@ -1,5 +1,6 @@
 import { after, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
+import { track } from "@/lib/events";
 import { advanceQuest, questFor, removeQuest } from "@/lib/quests";
 import { pushAlert } from "@/lib/reminders";
 import { HttpError, badInput } from "@/lib/validate";
@@ -22,7 +23,11 @@ export const POST = (req: Request, { params }: Ctx) =>
     const { action } = await readJson(req);
     if (action !== "open" && action !== "complete") throw badInput("Unknown action.");
     const id = (await params).id;
-    const quest = await advanceQuest(me.id, id, action);
+    const { quest, changed } = await advanceQuest(me.id, id, action);
+    // Both actions can repeat (each look at a quest "opens" it again); log only the call that changed it.
+    if (changed) {
+      track(me.id, action === "open" ? "quest_opened" : "quest_completed", { quest: id, from: quest.fromId, type: quest.type });
+    }
     if (action === "complete") {
       after(async () => {
         const q = await questFor(quest.fromId, id);
@@ -35,6 +40,8 @@ export const POST = (req: Request, { params }: Ctx) =>
 export const DELETE = (_req: Request, { params }: Ctx) =>
   route(async () => {
     const me = await requireUser();
-    await removeQuest(me.id, (await params).id);
+    const id = (await params).id;
+    await removeQuest(me.id, id);
+    track(me.id, "quest_deleted", { quest: id });
     return new NextResponse(null, { status: 204 });
   });
